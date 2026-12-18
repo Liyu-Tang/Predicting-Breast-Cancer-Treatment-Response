@@ -16,12 +16,6 @@ This project focuses on:
 - Biological interpretation of selected expression features
 - Feature selection stability
 
-## View the Notebook
-
-The complete analysis, including data preprocessing, machine learning, visualization, and biological interpretation, is available in:
-
-[Predicting Breast Cancer Treatment Response Using Gene Expression and Machine Learning](Predicting_Breast_Cancer_Treatment_Response_Using_Gene_Expression_and_Machine_Learning.ipynb)
-
 ## Data Availability and Reproducibility
 
 The dataset used in this project is publicly available through the NCBI Gene Expression Omnibus (GEO).
