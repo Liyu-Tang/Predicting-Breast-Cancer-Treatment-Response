@@ -162,44 +162,47 @@ Further biological investigation is required to understand the relationship betw
 
 ### 7. Logistic Regression Coefficient Analysis
 
-The coefficients of the final logistic regression model were examined to investigate the direction and magnitude of association between the selected expression features and treatment response.
+The coefficients of the final logistic regression model were examined to understand how the two selected expression features are related to treatment response.
 
-| Gene | Coefficient | Odds ratio |
-|---|---:|---:|
-| CDKN2A | 0.5420 | 1.7194 |
-| METRN | -0.7556 | 0.4697 |
+| **Gene** | **Coefficient** | **Odds ratio** |
+| -------- | --------------- | -------------- |
+| CDKN2A   | 0.5420          | 1.7194         |
+| METRN    | -0.7556         | 0.4697         |
 
 Holding the other feature constant:
 
-- A one-standard-deviation increase in CDKN2A-associated expression corresponds to approximately 71.9% higher model-predicted odds of pCR.
-- A one-standard-deviation increase in METRN-associated expression corresponds to approximately 53.0% lower model-predicted odds of pCR.
+- A one-standard-deviation increase in CDKN2A-associated expression is associated with approximately 71.9% higher predicted odds of pCR.
+- A one-standard-deviation increase in METRN-associated expression is associated with approximately 53.0% lower predicted odds of pCR.
 
-These results are consistent with the observed expression distributions between the two treatment response groups.
+These results are consistent with the expression patterns observed between the pCR and RD groups.
 
-However, the coefficients represent associations within the fitted classification model rather than causal biological relationships or clinically validated effect estimates.
+However, these coefficients only describe relationships learned by the model. They do not prove that either gene directly affects chemotherapy response.
 
 ### 8. Feature Selection Stability
 
-To investigate the robustness of the selected expression features, feature selection was repeated across five stratified cross-validation folds using only the training dataset.
+To determine how consistently the same expression features were selected, SelectKBest was repeated across five stratified folds using only the training dataset.
 
-| Gene | Selection count | Selection frequency |
-|---|---:|---:|
-| METRN | 3 | 60% |
-| DEK | 2 | 40% |
-| ZIC1 | 1 | 20% |
-| CDKN2A | 1 | 20% |
-| TMSB15A / TMSB15B | 1 | 20% |
-| TFDP1 | 1 | 20% |
-| CCND1 | 1 | 20% |
+In each iteration, four folds were used to select the two highest-ranking expression probes. The number of times each probe was selected was then recorded.
 
-A total of seven distinct expression probes were selected across the five folds.
+| **Gene**          | **Selection count** | **Selection frequency** |
+| ----------------- | ------------------- | ----------------------- |
+| METRN             | 3                   | 60%                     |
+| DEK               | 2                   | 40%                     |
+| ZIC1              | 1                   | 20%                     |
+| CDKN2A            | 1                   | 20%                     |
+| TMSB15A / TMSB15B | 1                   | 20%                     |
+| TFDP1             | 1                   | 20%                     |
+| CCND1             | 1                   | 20%                     |
 
-METRN was the most frequently selected feature, appearing in three out of five folds, whereas CDKN2A appeared in only one fold.
+A total of seven different expression probes were selected across the five iterations.
 
-The two expression probes included in the final model were not jointly selected in any of the five folds.
+METRN was the most frequently selected feature, appearing in three out of five iterations, while CDKN2A was selected only once.
 
-These results suggest that feature selection is sensitive to changes in the training subset, potentially due to the high-dimensional nature of the dataset, limited sample size, and correlations among expression features.
+Although CDKN2A and METRN were selected for the final model, they were never selected together during the stability analysis.
 
+These results show that changing the training samples can affect which expression features are selected. This may be due to the large number of expression features, the small number of patients, and possible correlations between gene expression features.
+
+Therefore, although the final model showed good predictive performance, the selected features may not be reliable across different datasets.
 ## Discussion
 
 This project investigates the application of statistical learning methods to high-dimensional gene expression data for breast cancer treatment response prediction.
