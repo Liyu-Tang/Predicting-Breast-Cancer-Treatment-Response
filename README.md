@@ -240,13 +240,13 @@ Overall, the selected expression features are interesting candidates for further
 
 ## Conclusion
 
-This project demonstrates the application of machine learning and statistical feature selection to high-dimensional breast cancer gene expression data.
+This project demonstrates how machine learning and statistical feature selection can be used to analyze high-dimensional breast cancer gene expression data and predict chemotherapy response.
 
-The results suggest that a small subset of expression features can retain predictive information relevant to treatment response while improving minority-class detection.
+The results show that using only two expression features can still provide useful predictive information while improving the identification of patients who achieved pCR.
 
-However, the limited feature selection stability highlights the importance of evaluating both predictive performance and the robustness of selected biological features.
+However, the selected features were not consistent across different training subsets. This highlights the importance of evaluating not only how well a model predicts but also how reliably it selects features.
 
-Further biological investigation and external validation are necessary to determine the generalizability and clinical relevance of these findings.
+Further biological research and testing on independent datasets are needed to determine whether these findings are reliable and applicable to other patient populations.
 
 ## Tools and Libraries
 
