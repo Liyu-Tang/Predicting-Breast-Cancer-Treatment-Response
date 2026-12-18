@@ -273,4 +273,4 @@ All credit for the original dataset and experimental research belongs to the ori
 
 The computational methods implemented in this project are based on established statistical learning and bioinformatics techniques. Similar analyses may exist in the published literature, and this project does not claim methodological or biological novelty.
 
-The findings are exploratory and are not intended for clinical decision-making.
+This project does not aim to establish novel biological findings or clinically validated biomarkers. The results are exploratory, and further biological literature review and independent validation are required.
