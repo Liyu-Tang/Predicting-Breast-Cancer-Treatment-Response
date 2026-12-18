@@ -218,25 +218,25 @@ These findings highlight the distinction between predictive performance and feat
 
 ## Limitations and Future Work
 
-Several limitations should be considered when interpreting the results of this project:
+### Limitations
 
-- The dataset contains a relatively small number of samples compared with the number of expression features.
-- The testing dataset contains only 12 patients achieving pCR, which may result in unstable performance estimates.
-- The selected expression probes demonstrate limited stability across cross-validation folds.
-- Both selected Affymetrix probes have the `_x_at` suffix, indicating potential cross-hybridization with other transcripts.
-- The observed expression differences do not establish causal relationships with chemotherapy response.
-- The model has not been evaluated on an independent external cohort.
+- The dataset has a small number of patients compared to the large number of gene expression features.
+- Only 12 patients in the test dataset achieved pCR, which may make the model performance less reliable.
+- The same expression probes were not consistently selected across the five folds.
+- Both selected probes have the `_x_at` suffix, meaning they may also detect RNA from other genes.
+- Differences in gene expression do not necessarily mean that these genes directly affect chemotherapy response.
+- The model has not been tested on an independent dataset.
 
-Future work may include:
+### Future Work
 
-- External validation using independent breast cancer transcriptomic datasets.
-- More extensive resampling and stability selection procedures.
-- Investigation of alternative feature selection and regularization methods.
-- Integration of clinical characteristics with gene expression profiles.
-- A more comprehensive biological literature review of CDKN2A, METRN, and their potential relationships with breast cancer chemotherapy response.
-- Further investigation of the biological pathways associated with treatment response.
+- Test the model on other breast cancer gene expression datasets.
+- Perform more experiments to evaluate feature selection stability.
+- Explore other feature selection and regularization methods.
+- Combine clinical information with gene expression data to improve prediction.
+- Review existing research on CDKN2A and METRN to better understand their potential roles in breast cancer treatment response.
+- Explore biological pathways that may be related to chemotherapy response.
 
-The selected expression features should therefore be considered exploratory candidates rather than clinically validated predictive biomarkers.
+Overall, the selected expression features are interesting candidates for further investigation, but more research and validation are needed before they can be considered reliable biomarkers for predicting treatment response.
 
 ## Conclusion
 
